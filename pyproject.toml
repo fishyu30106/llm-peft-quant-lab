@@ -20,17 +20,17 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
-[project.urls]
-Homepage = "https://github.com/fishyu30106/llm-peft-quant-lab"
-Repository = "https://github.com/fishyu30106/llm-peft-quant-lab"
-Issues = "https://github.com/fishyu30106/llm-peft-quant-lab/issues"
-
 # Core: data preparation, statistics, analysis and plotting. Runs on CPU.
 dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
     "matplotlib>=3.7",
 ]
+
+[project.urls]
+Homepage = "https://github.com/fishyu30106/llm-peft-quant-lab"
+Repository = "https://github.com/fishyu30106/llm-peft-quant-lab"
+Issues = "https://github.com/fishyu30106/llm-peft-quant-lab/issues"
 
 [project.optional-dependencies]
 # Training, evaluation and benchmarking. Needs a CUDA GPU and bitsandbytes.
