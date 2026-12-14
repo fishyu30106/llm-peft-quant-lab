@@ -114,34 +114,34 @@ The adapters are published on the Hugging Face Hub. Weight files are excluded fr
 
 | Adapter | Base model precision | Rank / alpha | Trainable params | GSM8K EM % | Size | `adapter_model.safetensors` SHA256 |
 |---|---|---|---|---|---|---|
-| [`qwen2.5-3b-gsm8k-lora-r16`](https://huggingface.co/fishyu30106/qwen2.5-3b-gsm8k-lora-r16) | BF16 | 16 / 32 | 29,933,568 | 69.75 | 114.25 MiB | `e364691c4248c8f9ed47e2aa0587e4298fafe51c52c2d7021ad62c0eaab3bcf9` |
-| [`qwen2.5-3b-gsm8k-lora-r8`](https://huggingface.co/fishyu30106/qwen2.5-3b-gsm8k-lora-r8) | BF16 | 8 / 16 | 14,966,784 | 70.05 | 57.16 MiB | `592df7835ca2f0d184d42e49adc2c2509bf080c7784f5a9bef826f6f168f9b4b` |
-| [`qwen2.5-3b-gsm8k-qlora-nf4-r16`](https://huggingface.co/fishyu30106/qwen2.5-3b-gsm8k-qlora-nf4-r16) | NF4 + double quantization | 16 / 32 | 29,933,568 | 68.01 | 114.25 MiB | `ee1a564db49e533c13b31c5fbc80f36feca9f75dc848df6f8127dd4b5a80ad98` |
+| [`qwen2.5-3b-gsm8k-lora-r16`](https://huggingface.co/fish30106/qwen2.5-3b-gsm8k-lora-r16) | BF16 | 16 / 32 | 29,933,568 | 69.75 | 114.25 MiB | `e364691c4248c8f9ed47e2aa0587e4298fafe51c52c2d7021ad62c0eaab3bcf9` |
+| [`qwen2.5-3b-gsm8k-lora-r8`](https://huggingface.co/fish30106/qwen2.5-3b-gsm8k-lora-r8) | BF16 | 8 / 16 | 14,966,784 | 70.05 | 57.16 MiB | `592df7835ca2f0d184d42e49adc2c2509bf080c7784f5a9bef826f6f168f9b4b` |
+| [`qwen2.5-3b-gsm8k-qlora-nf4-r16`](https://huggingface.co/fish30106/qwen2.5-3b-gsm8k-qlora-nf4-r16) | NF4 + double quantization | 16 / 32 | 29,933,568 | 68.01 | 114.25 MiB | `ee1a564db49e533c13b31c5fbc80f36feca9f75dc848df6f8127dd4b5a80ad98` |
 
 ```bash
 pip install -e ".[gpu,dev]"
 
 # LoRA r=16 on a BF16 base, adapter kept as separate layers
 python examples/infer_lora.py \
-    --adapter_path fishyu30106/qwen2.5-3b-gsm8k-lora-r16 \
+    --adapter_path fish30106/qwen2.5-3b-gsm8k-lora-r16 \
     --question "A bakery bakes 12 trays of 9 muffins and sells 60. How many are left?" \
     --verbose
 
 # Same adapter merged into the BF16 weights: identical math, no adapter overhead
 python examples/infer_lora.py \
-    --adapter_path fishyu30106/qwen2.5-3b-gsm8k-lora-r16 --merge \
+    --adapter_path fish30106/qwen2.5-3b-gsm8k-lora-r16 --merge \
     --question "Liam saves $7 every weekday and $12 on Saturday. He does not save on Sunday. How much does he save in 3 weeks?"
 
 # QLoRA r=16 on an NF4 base that bitsandbytes quantizes at load time (needs a CUDA GPU)
 python examples/infer_qlora.py \
-    --adapter_path fishyu30106/qwen2.5-3b-gsm8k-qlora-nf4-r16 \
+    --adapter_path fish30106/qwen2.5-3b-gsm8k-qlora-nf4-r16 \
     --question "A train travels 84 km in 1.5 hours. At the same speed, how far in 4 hours?"
 ```
 
 To serve the merged model with vLLM or SGLang, export a standalone BF16 checkpoint on CPU:
 
 ```bash
-huggingface-cli download fishyu30106/qwen2.5-3b-gsm8k-lora-r16 --local-dir adapters/lora-r16
+huggingface-cli download fish30106/qwen2.5-3b-gsm8k-lora-r16 --local-dir adapters/lora-r16
 python examples/merge_adapter.py --adapter_path adapters/lora-r16 --output_dir merged_models/lora_r16_bf16
 ```
 
