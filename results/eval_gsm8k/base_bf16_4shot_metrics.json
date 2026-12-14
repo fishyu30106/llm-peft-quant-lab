@@ -1,0 +1,50 @@
+{
+  "exp_name": "base_bf16_4shot",
+  "model_id": "Qwen/Qwen2.5-3B",
+  "precision": "bf16",
+  "adapter_path": null,
+  "merge_adapter": false,
+  "few_shot": true,
+  "split": "test",
+  "num_samples": 1319,
+  "exact_match_acc": 0.789992,
+  "strict_hash_acc": 0.77862,
+  "format_compliance_rate": 0.974223,
+  "parse_mode_counts": {
+    "hash_tag": 1285,
+    "last_number": 34
+  },
+  "avg_gen_tokens": 240.83,
+  "total_gen_tokens": 317660,
+  "total_eval_sec": 924.199,
+  "samples_per_sec": 1.427,
+  "tokens_per_sec": 343.714,
+  "weight_memory_gb": 5.748,
+  "model_load_vram": {
+    "allocated_gb": 5.748,
+    "reserved_gb": 5.8203,
+    "max_allocated_gb": 5.748,
+    "max_reserved_gb": 5.8203
+  },
+  "peak_vram_allocated_gb": 7.9794,
+  "peak_vram_reserved_gb": 12.6191,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T06:06:44.837238+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  }
+}

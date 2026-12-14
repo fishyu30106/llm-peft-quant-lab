@@ -1,0 +1,42 @@
+
+===== START 2026-12-06 08:53:56 =====
+CMD: /usr/bin/python3 src/bench_inference.py --model_id Qwen/Qwen2.5-3B --precision bf16 --prefill_lens 128,512,1024 --decode_batches 1,4,8,16 --decode_prompt_len 256 --decode_new_tokens 128 --warmup 2 --iters 5 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/bench/lora_r16_bf16_unmerged_bench.json --exp_name lora_r16_bf16_unmerged --adapter_path /content/drive/MyDrive/llm-peft-quant-lab/results/train/lora_r16_bf16/adapter
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<00:51,  8.43it/s]
+Loading weights:   6%|▋         | 28/434 [00:00<00:02, 139.06it/s]
+Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 225.69it/s]
+Loading weights:  21%|██        | 89/434 [00:00<00:01, 232.20it/s]
+Loading weights:  28%|██▊       | 123/434 [00:00<00:01, 258.05it/s]
+Loading weights:  36%|███▌      | 155/434 [00:00<00:01, 277.37it/s]
+Loading weights:  42%|████▏     | 184/434 [00:00<00:00, 275.41it/s]
+Loading weights:  50%|████▉     | 215/434 [00:00<00:00, 285.50it/s]
+Loading weights:  56%|█████▌    | 244/434 [00:00<00:00, 278.31it/s]
+Loading weights:  63%|██████▎   | 275/434 [00:01<00:00, 287.05it/s]
+Loading weights:  70%|███████   | 304/434 [00:01<00:00, 282.40it/s]
+Loading weights:  78%|███████▊  | 339/434 [00:01<00:00, 292.44it/s]
+Loading weights:  85%|████████▌ | 369/434 [00:01<00:00, 287.15it/s]
+Loading weights:  92%|█████████▏| 400/434 [00:01<00:00, 286.11it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 269.48it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+[bench] Prefill sweep ...
+  prefill len=  128  TTFT mean=109.9809 ms  tok/s=1163.84
+  prefill len=  512  TTFT mean=126.7837 ms  tok/s=4038.37
+  prefill len= 1024  TTFT mean=281.1802 ms  tok/s=3641.79
+[bench] Decode sweep ...
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  decode batch=  1  TPOT=94.0132 ms  tok/s=10.64  BW=63.45 GB/s
+  decode batch=  4  TPOT=95.5107 ms  tok/s=41.88  BW=65.77 GB/s
+  decode batch=  8  TPOT=97.349 ms  tok/s=82.18  BW=68.86 GB/s
+  decode batch= 16  TPOT=102.6834 ms  tok/s=155.82  BW=73.5 GB/s
+[bench] Results written to /content/drive/MyDrive/llm-peft-quant-lab/results/bench/lora_r16_bf16_unmerged_bench.json
+{
+  "weight_bytes": 6291611648,
+  "weight_memory_gb": 5.8595,
+  "total_vram_after_load_gb": 5.8595,
+  "reserved_vram_after_load_gb": 6.0527
+}
+===== END rc=0 elapsed=366.9s =====

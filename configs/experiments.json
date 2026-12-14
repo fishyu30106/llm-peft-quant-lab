@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.1.0",
+  "experiment_id": "qwen2.5-3b-gsm8k-peft-quant",
+  "description": "Reproducible PEFT/quantization lab on Qwen2.5-3B: completion-only GSM8K SFT (LoRA BF16 r=16/r=8, QLoRA NF4-DQ r=16), a nine-cell quantization evaluation matrix, and a prefill/decode inference benchmark grid on NVIDIA L4.",
+  "seed": 42,
+  "determinism": {
+    "seed": 42,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "python_hash_seed": "42",
+    "note": "Call src.common.set_seed(42) once per process before data/model construction; it also exports PYTHONHASHSEED=42 for child processes."
+  },
+  "model": {
+    "model_id": "Qwen/Qwen2.5-3B",
+    "family": "qwen2.5",
+    "architecture": "Qwen2ForCausalLM",
+    "num_parameters_b": 3.09,
+    "hidden_size": 2048,
+    "intermediate_size": 11008,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 2,
+    "vocab_size": 151936,
+    "max_position_embeddings": 32768,
+    "native_dtype": "bfloat16",
+    "trust_remote_code": false,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "runtime": {
+    "backend": "google-colab-pro",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "bf16_supported": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  },
+  "data": {
+    "dataset_id": "openai/gsm8k",
+    "config": "main",
+    "source_train_size": 7473,
+    "source_test_size": 1319,
+    "val_size": 500,
+    "split_seed": 42,
+    "split_strategy": "Shuffle the 7473 official train indices with random.Random(42); first 500 become val, remaining 6973 become train. Official test (1319) is copied in original order and never touched.",
+    "splits": {
+      "train": 6973,
+      "val": 500,
+      "test": 1319
+    },
+    "data_dir": "data",
+    "files": {
+      "train": "data/train.jsonl",
+      "val": "data/val.jsonl",
+      "test": "data/test.jsonl",
+      "manifest": "data/split_manifest.json"
+    },
+    "overlap_policy": "Zero overlap of NFKC-normalized, whitespace-collapsed, lowercased questions across train/val/test; asserted with SHA256 hashes and recorded in split_manifest.json.",
+    "few_shot": {
+      "enabled_by_default": false,
+      "num_examples": 4,
+      "source": "Original hand-written GSM8K-style problems, not sampled from GSM8K; verified to have zero normalized-question overlap with the official test split.",
+      "answer_format": "#### <number>"
+    },
+    "prompt_template": "Question: {question}\nLet's solve this step by step.\nAnswer:\n",
+    "prompt_style": "zero_shot_cot",
+    "sft_format": "trl_prompt_completion",
+    "completion_only_loss": true
+  },
+  "training": {
+    "objective": "completion_only_supervised_finetuning",
+    "max_seq_length": 512,
+    "per_device_train_batch_size": 8,
+    "per_device_eval_batch_size": 8,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 2e-4,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "num_train_epochs": 1,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "gradient_checkpointing": true,
+    "bf16": true,
+    "fp16": false,
+    "logging_steps": 20,
+    "eval_strategy": "steps",
+    "eval_steps": 100,
+    "save_strategy": "steps",
+    "save_steps": 200,
+    "save_total_limit": 2,
+    "report_to": "none",
+    "variants": [
+      {
+        "name": "lora_r16_bf16",
+        "method": "lora",
+        "precision_mode": "bf16",
+        "quantization": null,
+        "optim": "adamw_torch",
+        "lora": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "bias": "none",
+          "task_type": "CAUSAL_LM",
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "total_parameters": 3115872256,
+        "trainable_parameters": 29933568,
+        "trainable_pct": 0.96068,
+        "output_dir": "results/train/lora_r16_bf16",
+        "adapter_dir": "results/train/lora_r16_bf16/adapter"
+      },
+      {
+        "name": "lora_r8_bf16",
+        "method": "lora",
+        "precision_mode": "bf16",
+        "quantization": null,
+        "optim": "adamw_torch",
+        "lora": {
+          "r": 8,
+          "lora_alpha": 16,
+          "lora_dropout": 0.05,
+          "bias": "none",
+          "task_type": "CAUSAL_LM",
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "total_parameters": 3100905472,
+        "trainable_parameters": 14966784,
+        "trainable_pct": 0.482659,
+        "output_dir": "results/train/lora_r8_bf16",
+        "adapter_dir": "results/train/lora_r8_bf16/adapter"
+      },
+      {
+        "name": "qlora_r16_nf4dq",
+        "method": "qlora",
+        "precision_mode": "int4_nf4_dq",
+        "quantization": {
+          "load_in_4bit": true,
+          "bnb_4bit_quant_type": "nf4",
+          "bnb_4bit_use_double_quant": true,
+          "bnb_4bit_compute_dtype": "bfloat16"
+        },
+        "optim": "paged_adamw_8bit",
+        "lora": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "bias": "none",
+          "task_type": "CAUSAL_LM",
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "total_parameters": 3115872256,
+        "trainable_parameters": 29933568,
+        "trainable_pct": 0.96068,
+        "output_dir": "results/train/qlora_r16_nf4dq",
+        "adapter_dir": "results/train/qlora_r16_nf4dq/adapter"
+      }
+    ]
+  },
+  "merged_checkpoint": {
+    "dir": "merged_models/lora_r16_bf16",
+    "built_from": "results/train/lora_r16_bf16/adapter",
+    "recipe": "Load the base model in BF16 on CPU, attach the LoRA r=16 adapter, merge_and_unload(), save safetensors.",
+    "note": "Quantized evaluation cells load this merged BF16 checkpoint and quantize at load time."
+  },
+  "quantization_eval_matrix": [
+    {
+      "id": "bf16_merged",
+      "exp_name": "lora_r16_bf16_merged",
+      "precision_mode": "bf16",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": false,
+      "serving_dtype": "bfloat16",
+      "purpose": "Full-precision merged reference; upper bound for quality and speed."
+    },
+    {
+      "id": "fp16_merged",
+      "exp_name": "lora_r16_fp16_merged",
+      "precision_mode": "fp16",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": false,
+      "serving_dtype": "float16",
+      "purpose": "Half-precision merged ablation; isolates BF16 vs FP16 numerics."
+    },
+    {
+      "id": "bf16_unmerged",
+      "exp_name": "lora_r16_bf16_unmerged",
+      "precision_mode": "bf16",
+      "model_id": "Qwen/Qwen2.5-3B",
+      "adapter_path": "results/train/lora_r16_bf16/adapter",
+      "merge_adapter": false,
+      "is_quantized": false,
+      "serving_dtype": "bfloat16",
+      "purpose": "Unmerged LoRA reference; measures adapter overhead vs merged."
+    },
+    {
+      "id": "int8_llm8_t6",
+      "exp_name": "lora_r16_int8_t6",
+      "precision_mode": "int8_t6",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": true,
+      "serving_dtype": "int8",
+      "bnb_llm_int8_threshold": 6.0,
+      "purpose": "Standard LLM.int8 with FP16 outlier decomposition (threshold 6.0)."
+    },
+    {
+      "id": "int8_t0_no_outlier",
+      "exp_name": "lora_r16_int8_t0",
+      "precision_mode": "int8_t0",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": true,
+      "serving_dtype": "int8",
+      "bnb_llm_int8_threshold": 0.0,
+      "purpose": "Pure INT8 ablation with outlier decomposition disabled (threshold 0.0)."
+    },
+    {
+      "id": "int4_nf4_dq",
+      "exp_name": "lora_r16_int4_nf4_dq",
+      "precision_mode": "int4_nf4_dq",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": true,
+      "serving_dtype": "nf4",
+      "purpose": "NF4 with double quantization; tests 4-bit quality under standard QLoRA settings."
+    },
+    {
+      "id": "int4_nf4",
+      "exp_name": "lora_r16_int4_nf4",
+      "precision_mode": "int4_nf4",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": true,
+      "serving_dtype": "nf4",
+      "purpose": "NF4 without double quantization; isolates double-quant overhead/savings."
+    },
+    {
+      "id": "int4_fp4",
+      "exp_name": "lora_r16_int4_fp4",
+      "precision_mode": "int4_fp4",
+      "model_id": "merged_models/lora_r16_bf16",
+      "adapter_path": null,
+      "merge_adapter": false,
+      "is_quantized": true,
+      "serving_dtype": "fp4",
+      "purpose": "FP4 without double quantization; compares FP4 vs NF4 quantization grids."
+    },
+    {
+      "id": "qlora_nf4_unmerged",
+      "exp_name": "qlora_r16_nf4dq",
+      "precision_mode": "int4_nf4_dq",
+      "model_id": "Qwen/Qwen2.5-3B",
+      "adapter_path": "results/train/qlora_r16_nf4dq/adapter",
+      "merge_adapter": false,
+      "is_quantized": true,
+      "serving_dtype": "nf4",
+      "purpose": "QLoRA adapter evaluated on its own NF4-DQ base; end-to-end QLoRA serving path."
+    }
+  ],
+  "benchmark": {
+    "description": "Prefill/decode grid evaluated for each selected serving configuration.",
+    "model_configs": [
+      "lora_r16_bf16_merged",
+      "lora_r16_bf16_unmerged",
+      "lora_r16_fp16_merged",
+      "qlora_r16_nf4dq",
+      "lora_r16_int8_t6",
+      "lora_r16_int8_t0",
+      "lora_r16_int4_nf4_dq",
+      "lora_r16_int4_fp4"
+    ],
+    "prefill_lens": [128, 512, 1024],
+    "decode_batch_sizes": [1, 4, 8, 16],
+    "decode_prompt_len": 256,
+    "gen_tokens": 128,
+    "warmup_iters": 2,
+    "timed_iters": 5,
+    "grid_cells_per_config": 7,
+    "peak_memory_bandwidth_gbs": 300.0,
+    "kv_cache_dtype": "float16 for fp16 and int8_* configurations, bfloat16 otherwise",
+    "metrics": [
+      "ttft_ms",
+      "prefill_throughput_tok_s",
+      "tpot_ms",
+      "decode_throughput_tok_s",
+      "per_request_tok_s",
+      "estimated_effective_bandwidth_gbs",
+      "pct_of_l4_peak_bw",
+      "peak_vram"
+    ],
+    "output_json": "results/bench/<exp_name>_bench.json"
+  },
+  "evaluation": {
+    "gsm8k": {
+      "split": "test",
+      "num_examples": 1319,
+      "decoding": "greedy",
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "max_new_tokens": 384,
+      "batch_size_fp16_bf16": 48,
+      "batch_size_quantized": 32,
+      "batch_size_few_shot": 32,
+      "parse_modes": [
+        "hash_tag",
+        "phrase_or_box",
+        "last_number"
+      ],
+      "primary_metric": "exact_match"
+    },
+    "wikitext2_ppl": {
+      "dataset_id": "Salesforce/wikitext",
+      "config": "wikitext-2-raw-v1",
+      "split": "test",
+      "max_length": 1024,
+      "stride": 512,
+      "max_tokens": null
+    }
+  },
+  "outputs": {
+    "root": "results",
+    "results_dir": "results",
+    "gsm8k_eval_dir": "results/eval_gsm8k",
+    "ppl_dir": "results/eval_ppl",
+    "benchmark_dir": "results/bench",
+    "train_dir": "results/train",
+    "logs_dir": "results/logs",
+    "figures_dir": "figures",
+    "reports_dir": "reports"
+  },
+  "reproducibility_notes": [
+    "All randomness derives from seed 42 (Python random, NumPy, PyTorch, CUDA).",
+    "The official GSM8K test split is never used for training, validation, prompt selection, or few-shot examples.",
+    "Few-shot examples are original and checked for zero normalized-question overlap with the official test split.",
+    "BitsAndBytes int8_t0 sets llm_int8_threshold=0.0 to disable FP16 outlier decomposition for a pure-INT8 ablation.",
+    "The LoRA r=16 adapter is merged into BF16 base weights on CPU before any quantized evaluation; quantized cells therefore load a merged checkpoint without an adapter.",
+    "Adapters are merged only for bf16/fp16 runs; merging into 4-bit/8-bit models is rejected because it is lossy/undefined.",
+    "WikiText-2 PPL uses a non-overlapping-target sliding window: max_length=1024, stride=512, scored tokens only."
+  ]
+}

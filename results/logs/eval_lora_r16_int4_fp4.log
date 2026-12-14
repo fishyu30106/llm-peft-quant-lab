@@ -1,0 +1,75 @@
+
+===== START 2026-12-06 12:35:12 =====
+CMD: /usr/bin/python3 src/eval_gsm8k.py --model_id /content/merged_models/lora_r16_bf16 --precision int4_fp4 --data_dir /content/drive/MyDrive/llm-peft-quant-lab/data --split test --batch_size 32 --max_new_tokens 384 --output_dir /content/drive/MyDrive/llm-peft-quant-lab/results/eval_gsm8k --exp_name lora_r16_int4_fp4 --resume
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<01:09,  6.26it/s]
+Loading weights:   4%|▎         | 16/434 [00:00<00:05, 70.01it/s]
+Loading weights:   9%|▉         | 41/434 [00:00<00:02, 135.13it/s]
+Loading weights:  16%|█▌        | 69/434 [00:00<00:01, 185.56it/s]
+Loading weights:  23%|██▎       | 99/434 [00:00<00:01, 214.79it/s]
+Loading weights:  29%|██▊       | 124/434 [00:00<00:01, 220.09it/s]
+Loading weights:  34%|███▍      | 149/434 [00:00<00:01, 224.02it/s]
+Loading weights:  41%|████      | 179/434 [00:00<00:01, 244.63it/s]
+Loading weights:  48%|████▊     | 207/434 [00:01<00:00, 248.54it/s]
+Loading weights:  54%|█████▎    | 233/434 [00:01<00:00, 237.99it/s]
+Loading weights:  60%|██████    | 262/434 [00:01<00:00, 252.56it/s]
+Loading weights:  67%|██████▋   | 291/434 [00:01<00:00, 254.71it/s]
+Loading weights:  73%|███████▎  | 317/434 [00:01<00:00, 243.14it/s]
+Loading weights:  80%|███████▉  | 347/434 [00:01<00:00, 258.86it/s]
+Loading weights:  86%|████████▋ | 375/434 [00:01<00:00, 260.19it/s]
+Loading weights:  93%|█████████▎| 402/434 [00:01<00:00, 249.24it/s]
+Loading weights:  99%|█████████▉| 431/434 [00:01<00:00, 259.87it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 228.29it/s]
+{
+  "exp_name": "lora_r16_int4_fp4",
+  "model_id": "/content/merged_models/lora_r16_bf16",
+  "precision": "int4_fp4",
+  "adapter_path": null,
+  "merge_adapter": false,
+  "few_shot": false,
+  "split": "test",
+  "num_samples": 1319,
+  "exact_match_acc": 0.55724,
+  "strict_hash_acc": 0.554966,
+  "format_compliance_rate": 0.972707,
+  "parse_mode_counts": {
+    "hash_tag": 1276,
+    "last_number": 36,
+    "phrase_or_box": 7
+  },
+  "avg_gen_tokens": 132.15,
+  "total_gen_tokens": 174308,
+  "total_eval_sec": 1050.029,
+  "samples_per_sec": 1.256,
+  "tokens_per_sec": 166.003,
+  "weight_memory_gb": 1.872,
+  "model_load_vram": {
+    "allocated_gb": 2.0467,
+    "reserved_gb": 2.1035,
+    "max_allocated_gb": 2.0848,
+    "max_reserved_gb": 2.1035
+  },
+  "peak_vram_allocated_gb": 2.773,
+  "peak_vram_reserved_gb": 4.2109,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T12:35:15.677295+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  }
+}
+===== END rc=0 elapsed=1062.1s =====

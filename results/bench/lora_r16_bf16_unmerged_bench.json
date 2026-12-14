@@ -1,0 +1,241 @@
+{
+  "exp_name": "lora_r16_bf16_unmerged",
+  "model_id": "Qwen/Qwen2.5-3B",
+  "precision": "bf16",
+  "adapter_path": "/content/drive/MyDrive/llm-peft-quant-lab/results/train/lora_r16_bf16/adapter",
+  "merge_adapter": false,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T08:54:00.128470+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  },
+  "config": {
+    "prefill_lens": [
+      128,
+      512,
+      1024
+    ],
+    "decode_batches": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "decode_prompt_len": 256,
+    "decode_new_tokens": 128,
+    "warmup": 2,
+    "iters": 5
+  },
+  "memory": {
+    "weight_bytes": 6291611648,
+    "weight_memory_gb": 5.8595,
+    "total_vram_after_load_gb": 5.8595,
+    "reserved_vram_after_load_gb": 6.0527
+  },
+  "theoretical_peak_bw_gbs": 300.0,
+  "prefill": [
+    {
+      "prompt_len": 128,
+      "batch_size": 1,
+      "oom": false,
+      "ttft_ms": {
+        "mean": 109.9809,
+        "std": 1.297,
+        "p50": 109.6243,
+        "p95": 111.9472,
+        "min": 108.8225,
+        "max": 112.427
+      },
+      "prefill_throughput_tok_s": 1163.84,
+      "times_ms": [
+        109.62432098388672,
+        110.02777862548828,
+        109.00275421142578,
+        112.42700958251953,
+        108.82252502441406
+      ]
+    },
+    {
+      "prompt_len": 512,
+      "batch_size": 1,
+      "oom": false,
+      "ttft_ms": {
+        "mean": 126.7837,
+        "std": 1.7287,
+        "p50": 125.7626,
+        "p95": 129.3889,
+        "min": 125.1656,
+        "max": 129.8667
+      },
+      "prefill_throughput_tok_s": 4038.37,
+      "times_ms": [
+        125.64582061767578,
+        125.16556549072266,
+        125.76255798339844,
+        127.4777603149414,
+        129.8667449951172
+      ]
+    },
+    {
+      "prompt_len": 1024,
+      "batch_size": 1,
+      "oom": false,
+      "ttft_ms": {
+        "mean": 281.1802,
+        "std": 3.5871,
+        "p50": 279.2837,
+        "p95": 286.3624,
+        "min": 277.5276,
+        "max": 287.0733
+      },
+      "prefill_throughput_tok_s": 3641.79,
+      "times_ms": [
+        279.2837219238281,
+        287.0732727050781,
+        278.4972839355469,
+        277.5275573730469,
+        283.51898193359375
+      ]
+    }
+  ],
+  "decode": [
+    {
+      "batch_size": 1,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 94.0132,
+      "decode_latency_ms": {
+        "mean": 12033.6943,
+        "std": 81.4305,
+        "p50": 11993.5908,
+        "p95": 12142.2471,
+        "min": 11936.5957,
+        "max": 12150.8945
+      },
+      "decode_throughput_tok_s": 10.64,
+      "per_request_tok_s": 10.64,
+      "kv_cache_bytes_approx": 113246208,
+      "weight_bytes": 6291611648,
+      "bytes_moved_per_step": 6404857856,
+      "estimated_effective_bandwidth_gbs": 63.45,
+      "pct_of_l4_peak_bw": 21.15,
+      "peak_vram_allocated_gb": 6.1963,
+      "peak_vram_reserved_gb": 6.5117,
+      "times_ms": [
+        11979.7333984375,
+        11936.595703125,
+        11993.5908203125,
+        12107.6572265625,
+        12150.89453125
+      ]
+    },
+    {
+      "batch_size": 4,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 95.5107,
+      "decode_latency_ms": {
+        "mean": 12225.3738,
+        "std": 41.7117,
+        "p50": 12222.6768,
+        "p95": 12277.7848,
+        "min": 12157.3828,
+        "max": 12287.4287
+      },
+      "decode_throughput_tok_s": 41.88,
+      "per_request_tok_s": 10.47,
+      "kv_cache_bytes_approx": 452984832,
+      "weight_bytes": 6291611648,
+      "bytes_moved_per_step": 6744596480,
+      "estimated_effective_bandwidth_gbs": 65.77,
+      "pct_of_l4_peak_bw": 21.92,
+      "peak_vram_allocated_gb": 6.1963,
+      "peak_vram_reserved_gb": 6.5117,
+      "times_ms": [
+        12220.171875,
+        12222.6767578125,
+        12239.208984375,
+        12287.4287109375,
+        12157.3828125
+      ]
+    },
+    {
+      "batch_size": 8,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 97.349,
+      "decode_latency_ms": {
+        "mean": 12460.6699,
+        "std": 76.3081,
+        "p50": 12486.2988,
+        "p95": 12540.0561,
+        "min": 12361.8271,
+        "max": 12541.3496
+      },
+      "decode_throughput_tok_s": 82.18,
+      "per_request_tok_s": 10.27,
+      "kv_cache_bytes_approx": 905969664,
+      "weight_bytes": 6291611648,
+      "bytes_moved_per_step": 7197581312,
+      "estimated_effective_bandwidth_gbs": 68.86,
+      "pct_of_l4_peak_bw": 22.95,
+      "peak_vram_allocated_gb": 6.5257,
+      "peak_vram_reserved_gb": 7.0918,
+      "times_ms": [
+        12541.349609375,
+        12378.9921875,
+        12486.298828125,
+        12534.8818359375,
+        12361.8271484375
+      ]
+    },
+    {
+      "batch_size": 16,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 102.6834,
+      "decode_latency_ms": {
+        "mean": 13143.4738,
+        "std": 36.6499,
+        "p50": 13156.8477,
+        "p95": 13169.3191,
+        "min": 13071.0322,
+        "max": 13170.6387
+      },
+      "decode_throughput_tok_s": 155.82,
+      "per_request_tok_s": 9.74,
+      "kv_cache_bytes_approx": 1811939328,
+      "weight_bytes": 6291611648,
+      "bytes_moved_per_step": 8103550976,
+      "estimated_effective_bandwidth_gbs": 73.5,
+      "pct_of_l4_peak_bw": 24.5,
+      "peak_vram_allocated_gb": 7.1843,
+      "peak_vram_reserved_gb": 8.252,
+      "times_ms": [
+        13164.041015625,
+        13071.0322265625,
+        13156.84765625,
+        13154.8095703125,
+        13170.638671875
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+
+===== START 2026-12-06 08:33:18 =====
+CMD: /usr/bin/python3 src/eval_ppl.py --model_id Qwen/Qwen2.5-3B --precision bf16 --stride 512 --max_length 1024 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/eval_ppl/lora_r8_bf16_merged_ppl.json --adapter_path /content/drive/MyDrive/llm-peft-quant-lab/results/train/lora_r8_bf16/adapter --merge_adapter
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 08:33:23,728 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<00:48,  8.99it/s]
+Loading weights:   6%|▋         | 28/434 [00:00<00:02, 140.71it/s]
+Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 214.55it/s]
+Loading weights:  22%|██▏       | 94/434 [00:00<00:01, 248.28it/s]
+Loading weights:  29%|██▊       | 124/434 [00:00<00:01, 248.18it/s]
+Loading weights:  37%|███▋      | 160/434 [00:00<00:01, 273.51it/s]
+Loading weights:  44%|████▍     | 190/434 [00:00<00:00, 281.38it/s]
+Loading weights:  50%|█████     | 219/434 [00:00<00:00, 276.31it/s]
+Loading weights:  57%|█████▋    | 249/434 [00:00<00:00, 282.25it/s]
+Loading weights:  65%|██████▍   | 280/434 [00:01<00:00, 282.94it/s]
+Loading weights:  72%|███████▏  | 311/434 [00:01<00:00, 290.34it/s]
+Loading weights:  79%|███████▊  | 341/434 [00:01<00:00, 278.19it/s]
+Loading weights:  86%|████████▋ | 375/434 [00:01<00:00, 294.80it/s]
+Loading weights:  93%|█████████▎| 405/434 [00:01<00:00, 286.07it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 268.35it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+{
+  "output_json": "/content/drive/MyDrive/llm-peft-quant-lab/results/eval_ppl/lora_r8_bf16_merged_ppl.json",
+  "precision": "bf16",
+  "ppl": 7.68709874268929,
+  "nll": 609980.5321,
+  "total_tokens": 299078,
+  "scored_tokens": 299077,
+  "eval_time_s": 97.8902,
+  "weight_memory_gb": 6.171878,
+  "peak_vram_gb": 7.5704
+}
+===== END rc=0 elapsed=115.6s =====

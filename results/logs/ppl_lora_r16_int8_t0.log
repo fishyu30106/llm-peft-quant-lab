@@ -1,0 +1,69 @@
+
+===== START 2026-12-06 08:42:21 =====
+CMD: /usr/bin/python3 src/eval_ppl.py --model_id /content/merged_models/lora_r16_bf16 --precision int8_t0 --stride 512 --max_length 1024 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/eval_ppl/lora_r16_int8_t0_ppl.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 08:42:25,907 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<02:01,  3.58it/s]
+Loading weights:   1%|          | 4/434 [00:00<00:34, 12.41it/s]
+Loading weights:   3%|▎         | 15/434 [00:00<00:09, 42.30it/s]
+Loading weights:   5%|▍         | 21/434 [00:00<00:08, 47.22it/s]
+Loading weights:   6%|▋         | 28/434 [00:00<00:07, 54.00it/s]
+Loading weights:   9%|▉         | 39/434 [00:00<00:05, 68.74it/s]
+Loading weights:  11%|█         | 47/434 [00:00<00:05, 70.33it/s]
+Loading weights:  13%|█▎        | 55/434 [00:01<00:05, 65.32it/s]
+Loading weights:  15%|█▍        | 64/434 [00:01<00:05, 69.91it/s]
+Loading weights:  17%|█▋        | 75/434 [00:01<00:04, 76.54it/s]
+Loading weights:  19%|█▉        | 83/434 [00:01<00:04, 75.35it/s]
+Loading weights:  21%|██        | 91/434 [00:01<00:04, 68.68it/s]
+Loading weights:  23%|██▎       | 100/434 [00:01<00:04, 72.35it/s]
+Loading weights:  26%|██▌       | 111/434 [00:01<00:04, 79.96it/s]
+Loading weights:  28%|██▊       | 120/434 [00:01<00:03, 80.60it/s]
+Loading weights:  30%|██▉       | 129/434 [00:02<00:04, 72.97it/s]
+Loading weights:  32%|███▏      | 137/434 [00:02<00:04, 66.50it/s]
+Loading weights:  34%|███▍      | 148/434 [00:02<00:03, 75.23it/s]
+Loading weights:  37%|███▋      | 159/434 [00:02<00:03, 81.87it/s]
+Loading weights:  39%|███▊      | 168/434 [00:02<00:03, 81.97it/s]
+Loading weights:  41%|████      | 177/434 [00:02<00:03, 72.26it/s]
+Loading weights:  43%|████▎     | 185/434 [00:02<00:03, 65.56it/s]
+Loading weights:  45%|████▌     | 196/434 [00:02<00:03, 71.72it/s]
+Loading weights:  48%|████▊     | 207/434 [00:03<00:02, 77.48it/s]
+Loading weights:  50%|████▉     | 215/434 [00:03<00:02, 76.08it/s]
+Loading weights:  51%|█████▏    | 223/434 [00:03<00:03, 69.15it/s]
+Loading weights:  53%|█████▎    | 232/434 [00:03<00:02, 72.02it/s]
+Loading weights:  56%|█████▌    | 243/434 [00:03<00:02, 79.19it/s]
+Loading weights:  58%|█████▊    | 252/434 [00:03<00:02, 78.55it/s]
+Loading weights:  60%|█████▉    | 260/434 [00:03<00:02, 70.65it/s]
+Loading weights:  62%|██████▏   | 268/434 [00:03<00:02, 71.50it/s]
+Loading weights:  64%|██████▍   | 279/434 [00:04<00:01, 79.02it/s]
+Loading weights:  66%|██████▋   | 288/434 [00:04<00:01, 79.94it/s]
+Loading weights:  68%|██████▊   | 297/434 [00:04<00:01, 72.62it/s]
+Loading weights:  70%|███████   | 305/434 [00:04<00:01, 66.27it/s]
+Loading weights:  73%|███████▎  | 316/434 [00:04<00:01, 74.69it/s]
+Loading weights:  75%|███████▌  | 327/434 [00:04<00:01, 80.26it/s]
+Loading weights:  77%|███████▋  | 336/434 [00:04<00:01, 80.81it/s]
+Loading weights:  79%|███████▉  | 345/434 [00:04<00:01, 73.21it/s]
+Loading weights:  81%|████████▏ | 353/434 [00:05<00:01, 66.91it/s]
+Loading weights:  84%|████████▍ | 364/434 [00:05<00:00, 75.26it/s]
+Loading weights:  86%|████████▋ | 375/434 [00:05<00:00, 81.31it/s]
+Loading weights:  88%|████████▊ | 384/434 [00:05<00:00, 81.11it/s]
+Loading weights:  91%|█████████ | 393/434 [00:05<00:00, 73.29it/s]
+Loading weights:  92%|█████████▏| 401/434 [00:05<00:00, 65.62it/s]
+Loading weights:  95%|█████████▍| 412/434 [00:05<00:00, 72.33it/s]
+Loading weights:  97%|█████████▋| 423/434 [00:05<00:00, 77.69it/s]
+Loading weights:  99%|█████████▉| 431/434 [00:06<00:00, 73.53it/s]
+Loading weights: 100%|██████████| 434/434 [00:06<00:00, 71.25it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+{
+  "output_json": "/content/drive/MyDrive/llm-peft-quant-lab/results/eval_ppl/lora_r16_int8_t0_ppl.json",
+  "precision": "int8_t0",
+  "ppl": 7.941262631951144,
+  "nll": 619709.1626,
+  "total_tokens": 299078,
+  "scored_tokens": 299077,
+  "eval_time_s": 94.2733,
+  "weight_memory_gb": 3.397346,
+  "peak_vram_gb": 4.9927
+}
+===== END rc=0 elapsed=113.4s =====

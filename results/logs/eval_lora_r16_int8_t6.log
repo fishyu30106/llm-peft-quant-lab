@@ -1,0 +1,104 @@
+
+===== START 2026-12-06 10:50:49 =====
+CMD: /usr/bin/python3 src/eval_gsm8k.py --model_id /content/merged_models/lora_r16_bf16 --precision int8_t6 --data_dir /content/drive/MyDrive/llm-peft-quant-lab/data --split test --batch_size 32 --max_new_tokens 384 --output_dir /content/drive/MyDrive/llm-peft-quant-lab/results/eval_gsm8k --exp_name lora_r16_int8_t6 --resume
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<02:02,  3.54it/s]
+Loading weights:   1%|          | 4/434 [00:00<00:35, 12.26it/s]
+Loading weights:   3%|▎         | 15/434 [00:00<00:10, 40.62it/s]
+Loading weights:   5%|▌         | 23/434 [00:00<00:07, 51.42it/s]
+Loading weights:   7%|▋         | 30/434 [00:00<00:07, 50.78it/s]
+Loading weights:   9%|▉         | 40/434 [00:00<00:06, 62.66it/s]
+Loading weights:  12%|█▏        | 51/434 [00:00<00:05, 74.00it/s]
+Loading weights:  14%|█▎        | 59/434 [00:01<00:05, 74.41it/s]
+Loading weights:  15%|█▌        | 67/434 [00:01<00:05, 68.56it/s]
+Loading weights:  18%|█▊        | 76/434 [00:01<00:04, 72.64it/s]
+Loading weights:  20%|██        | 87/434 [00:01<00:04, 80.02it/s]
+Loading weights:  22%|██▏       | 96/434 [00:01<00:04, 81.35it/s]
+Loading weights:  24%|██▍       | 105/434 [00:01<00:04, 74.04it/s]
+Loading weights:  26%|██▌       | 113/434 [00:01<00:04, 67.38it/s]
+Loading weights:  29%|██▊       | 124/434 [00:01<00:04, 76.25it/s]
+Loading weights:  31%|███       | 135/434 [00:02<00:03, 82.93it/s]
+Loading weights:  33%|███▎      | 144/434 [00:02<00:03, 83.38it/s]
+Loading weights:  35%|███▌      | 153/434 [00:02<00:03, 75.56it/s]
+Loading weights:  37%|███▋      | 161/434 [00:02<00:03, 68.36it/s]
+Loading weights:  40%|███▉      | 172/434 [00:02<00:03, 76.95it/s]
+Loading weights:  42%|████▏     | 183/434 [00:02<00:03, 83.62it/s]
+Loading weights:  44%|████▍     | 192/434 [00:02<00:02, 84.10it/s]
+Loading weights:  46%|████▋     | 201/434 [00:02<00:03, 76.24it/s]
+Loading weights:  48%|████▊     | 209/434 [00:03<00:03, 69.58it/s]
+Loading weights:  51%|█████     | 220/434 [00:03<00:02, 78.03it/s]
+Loading weights:  53%|█████▎    | 231/434 [00:03<00:02, 84.45it/s]
+Loading weights:  55%|█████▌    | 240/434 [00:03<00:02, 83.88it/s]
+Loading weights:  57%|█████▋    | 249/434 [00:03<00:02, 74.22it/s]
+Loading weights:  59%|█████▉    | 257/434 [00:03<00:02, 67.68it/s]
+Loading weights:  62%|██████▏   | 268/434 [00:03<00:02, 75.97it/s]
+Loading weights:  64%|██████▍   | 279/434 [00:03<00:01, 82.24it/s]
+Loading weights:  66%|██████▋   | 288/434 [00:04<00:01, 82.67it/s]
+Loading weights:  68%|██████▊   | 297/434 [00:04<00:01, 75.01it/s]
+Loading weights:  70%|███████   | 305/434 [00:04<00:01, 68.43it/s]
+Loading weights:  73%|███████▎  | 316/434 [00:04<00:01, 76.84it/s]
+Loading weights:  75%|███████▌  | 327/434 [00:04<00:01, 82.48it/s]
+Loading weights:  77%|███████▋  | 336/434 [00:04<00:01, 82.87it/s]
+Loading weights:  79%|███████▉  | 345/434 [00:04<00:01, 75.26it/s]
+Loading weights:  81%|████████▏ | 353/434 [00:04<00:01, 68.37it/s]
+Loading weights:  84%|████████▍ | 364/434 [00:05<00:00, 76.76it/s]
+Loading weights:  86%|████████▋ | 375/434 [00:05<00:00, 83.25it/s]
+Loading weights:  88%|████████▊ | 384/434 [00:05<00:00, 83.18it/s]
+Loading weights:  91%|█████████ | 393/434 [00:05<00:00, 74.55it/s]
+Loading weights:  92%|█████████▏| 401/434 [00:05<00:00, 67.63it/s]
+Loading weights:  95%|█████████▍| 412/434 [00:05<00:00, 74.56it/s]
+Loading weights:  97%|█████████▋| 423/434 [00:05<00:00, 81.31it/s]
+Loading weights: 100%|█████████▉| 432/434 [00:05<00:00, 81.85it/s]
+Loading weights: 100%|██████████| 434/434 [00:05<00:00, 73.37it/s]
+{
+  "exp_name": "lora_r16_int8_t6",
+  "model_id": "/content/merged_models/lora_r16_bf16",
+  "precision": "int8_t6",
+  "adapter_path": null,
+  "merge_adapter": false,
+  "few_shot": false,
+  "split": "test",
+  "num_samples": 1319,
+  "exact_match_acc": 0.698256,
+  "strict_hash_acc": 0.698256,
+  "format_compliance_rate": 0.992418,
+  "parse_mode_counts": {
+    "hash_tag": 1309,
+    "last_number": 10
+  },
+  "avg_gen_tokens": 127.57,
+  "total_gen_tokens": 168262,
+  "total_eval_sec": 2793.907,
+  "samples_per_sec": 0.472,
+  "tokens_per_sec": 60.225,
+  "weight_memory_gb": 3.164,
+  "model_load_vram": {
+    "allocated_gb": 3.1703,
+    "reserved_gb": 3.3145,
+    "max_allocated_gb": 3.2455,
+    "max_reserved_gb": 3.3145
+  },
+  "peak_vram_allocated_gb": 4.0441,
+  "peak_vram_reserved_gb": 5.0215,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T10:50:52.213201+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  }
+}
+===== END rc=0 elapsed=2809.5s =====

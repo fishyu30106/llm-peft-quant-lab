@@ -1,0 +1,45 @@
+# Operating system
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Environments, tooling caches and local settings
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+hf_cache/
+
+# GSM8K split files are rebuilt deterministically from the official dataset;
+# data/split_manifest.json records their SHA256 digests.
+data/train.jsonl
+data/val.jsonl
+data/test.jsonl
+
+# Model weights: merged checkpoints, trainer checkpoints and large tensor files.
+merged_models/
+checkpoint-*/
+results/train/*/merged_bf16/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf

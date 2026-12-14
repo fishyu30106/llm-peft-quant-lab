@@ -1,0 +1,43 @@
+
+===== START 2026-12-06 09:30:11 =====
+CMD: /usr/bin/python3 src/bench_inference.py --model_id Qwen/Qwen2.5-3B --precision int4_nf4_dq --prefill_lens 128,512,1024 --decode_batches 1,4,8,16 --decode_prompt_len 256 --decode_new_tokens 128 --warmup 2 --iters 5 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/bench/qlora_r16_nf4dq_bench.json --exp_name qlora_r16_nf4dq --adapter_path /content/drive/MyDrive/llm-peft-quant-lab/results/train/qlora_r16_nf4dq/adapter
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<01:09,  6.20it/s]
+Loading weights:   1%|          | 5/434 [00:00<00:19, 21.98it/s]
+Loading weights:   8%|▊         | 34/434 [00:00<00:03, 129.28it/s]
+Loading weights:  14%|█▍        | 61/434 [00:00<00:02, 180.15it/s]
+Loading weights:  20%|██        | 87/434 [00:00<00:01, 201.78it/s]
+Loading weights:  26%|██▌       | 112/434 [00:00<00:01, 211.23it/s]
+Loading weights:  32%|███▏      | 137/434 [00:00<00:01, 217.76it/s]
+Loading weights:  38%|███▊      | 165/434 [00:00<00:01, 235.64it/s]
+Loading weights:  45%|████▍     | 195/434 [00:01<00:00, 245.75it/s]
+Loading weights:  51%|█████     | 220/434 [00:01<00:00, 241.40it/s]
+Loading weights:  56%|█████▋    | 245/434 [00:01<00:00, 235.46it/s]
+Loading weights:  63%|██████▎   | 273/434 [00:01<00:00, 247.85it/s]
+Loading weights:  70%|██████▉   | 303/434 [00:01<00:00, 253.88it/s]
+Loading weights:  76%|███████▌  | 329/434 [00:01<00:00, 241.00it/s]
+Loading weights:  83%|████████▎ | 359/434 [00:01<00:00, 255.89it/s]
+Loading weights:  89%|████████▉ | 387/434 [00:01<00:00, 255.54it/s]
+Loading weights:  95%|█████████▌| 413/434 [00:01<00:00, 243.03it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 223.03it/s]
+[bench] Prefill sweep ...
+  prefill len=  128  TTFT mean=170.4604 ms  tok/s=750.91
+  prefill len=  512  TTFT mean=175.9998 ms  tok/s=2909.09
+  prefill len= 1024  TTFT mean=320.0088 ms  tok/s=3199.91
+[bench] Decode sweep ...
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  decode batch=  1  TPOT=135.312 ms  tok/s=7.39  BW=15.44 GB/s
+  decode batch=  4  TPOT=133.952 ms  tok/s=29.86  BW=17.96 GB/s
+  decode batch=  8  TPOT=138.2927 ms  tok/s=57.85  BW=20.44 GB/s
+  decode batch= 16  TPOT=143.6172 ms  tok/s=111.41  BW=25.56 GB/s
+[bench] Results written to /content/drive/MyDrive/llm-peft-quant-lab/results/bench/qlora_r16_nf4dq_bench.json
+{
+  "weight_bytes": 2129813504,
+  "weight_memory_gb": 1.9835,
+  "total_vram_after_load_gb": 2.0347,
+  "reserved_vram_after_load_gb": 2.2129
+}
+===== END rc=0 elapsed=513.2s =====

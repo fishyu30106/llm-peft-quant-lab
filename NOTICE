@@ -1,0 +1,172 @@
+================================================================================
+  llm-peft-quant-lab
+  Copyright 2026 fishyu30106 and llm-peft-quant-lab contributors
+================================================================================
+
+This product includes software developed by fishyu30106 and the
+llm-peft-quant-lab contributors.
+
+About this file
+
+  This NOTICE is provided for informational purposes only. It does not modify
+  the Apache License, Version 2.0 (the "License") and it is not itself a
+  license. The License covers the llm-peft-quant-lab work listed in Section 1
+  and nothing else. Every other asset named in this file is governed by its
+  own license.
+
+--------------------------------------------------------------------------------
+1. llm-peft-quant-lab: code, scripts and documentation
+   License: Apache License, Version 2.0
+--------------------------------------------------------------------------------
+
+The following are original works of the llm-peft-quant-lab contributors and
+are licensed under the License. A copy of the License is distributed with this
+repository as LICENSE and is available at
+http://www.apache.org/licenses/LICENSE-2.0.
+
+  src/        experiment code: training, evaluation, benchmarking, statistics
+  examples/   inference and adapter-merging examples
+  scripts/    release and maintenance scripts
+  tests/      test suite
+  configs/    experiment configuration
+  docs/       technical report and reproduction guide
+  figures/    generated figures
+  reports/    generated tables and metrics
+
+Sections 2 to 5 list assets that the License does not cover.
+
+--------------------------------------------------------------------------------
+2. Trained adapter weights
+   License: Qwen Research License Agreement (not the Apache License)
+--------------------------------------------------------------------------------
+
+The LoRA and QLoRA adapters produced with this project,
+
+  qwen2.5-3b-gsm8k-lora-r16
+  qwen2.5-3b-gsm8k-lora-r8
+  qwen2.5-3b-gsm8k-qlora-nf4-r16
+
+are published separately at https://huggingface.co/fishyu30106.
+Their weight files are not part of this repository.
+
+The adapters are derived from the base model Qwen/Qwen2.5-3B and are therefore
+subject to the Qwen Research License Agreement, which they inherit from the
+base model. They are NOT licensed under the Apache License, Version 2.0,
+although the code in this repository that trains and evaluates them is. Any
+use, reproduction or redistribution of the adapters is governed by the Qwen
+Research License Agreement, a complete copy of which is distributed with this
+repository at THIRD_PARTY_LICENSES/QWEN_RESEARCH_LICENSE and is also available
+upstream at:
+
+  https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE
+
+Required Qwen attribution notice (Section 3.c):
+
+  Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
+
+Built with Qwen / Improved using Qwen (Section 4.b).
+
+--------------------------------------------------------------------------------
+3. Tokenizer files redistributed with the adapters
+   License: Qwen Research License Agreement
+--------------------------------------------------------------------------------
+
+The tokenizer files that accompany each adapter, in the adapter repositories
+on the Hugging Face Hub and under results/train/*/adapter/ in this repository,
+
+  tokenizer.json
+  tokenizer_config.json
+  chat_template.jinja
+
+originate from Qwen/Qwen2.5-3B and were serialized during training with
+transformers 5.24.0 (so they are not byte-identical to the upstream files).
+They remain subject to the Qwen Research License Agreement
+(THIRD_PARTY_LICENSES/QWEN_RESEARCH_LICENSE) and carry the Section 3.c
+attribution notice above. They are not covered by the Apache License, Version 2.0.
+
+--------------------------------------------------------------------------------
+4. GSM8K content in results/
+   License: MIT License
+--------------------------------------------------------------------------------
+
+The per-example prediction files results/eval_gsm8k/*_preds.jsonl contain the
+questions and reference answers of the test split of openai/gsm8k
+(configuration "main"). That dataset is distributed by OpenAI under the MIT
+License. Its copyright and permission notice is reproduced below, as that
+license requires.
+
+  MIT License
+
+  Copyright (c) 2021 OpenAI
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+--------------------------------------------------------------------------------
+5. Upstream assets referenced but not redistributed
+--------------------------------------------------------------------------------
+
+None of the assets in this section is included in this repository or in the
+adapter repositories. They are obtained at run time from the Hugging Face Hub
+or a package index, and each is available only under its own license. Nothing
+in the License or in this NOTICE grants any right to use them.
+
+Base model
+
+  Qwen/Qwen2.5-3B
+  Qwen Research License Agreement (Alibaba Cloud)
+  https://huggingface.co/Qwen/Qwen2.5-3B
+
+Datasets
+
+  openai/gsm8k, configuration "main"
+  MIT License
+  https://huggingface.co/datasets/openai/gsm8k
+
+  Salesforce/wikitext, configuration "wikitext-2-raw-v1"
+  CC-BY-SA-3.0
+  https://huggingface.co/datasets/Salesforce/wikitext
+
+The GSM8K split files (data/train.jsonl, data/val.jsonl and data/test.jsonl)
+are not committed. They are rebuilt locally from openai/gsm8k, and their
+SHA256 digests are recorded in data/split_manifest.json. WikiText-2 is used
+for evaluation only; the perplexity results store per-window losses, not
+dataset text.
+
+Software frameworks
+
+  PyTorch
+  BSD-3-Clause
+  https://pytorch.org
+
+  Hugging Face Transformers, PEFT, Accelerate and Datasets
+  Apache License, Version 2.0
+  https://huggingface.co
+
+  bitsandbytes
+  MIT License
+  https://github.com/bitsandbytes-foundation/bitsandbytes
+
+--------------------------------------------------------------------------------
+6. Trademarks
+--------------------------------------------------------------------------------
+
+All product names, trademarks and registered trademarks mentioned in this
+repository or in this NOTICE are the property of their respective owners.
+They are used for identification only. Neither the License nor this NOTICE
+grants any right to use them.

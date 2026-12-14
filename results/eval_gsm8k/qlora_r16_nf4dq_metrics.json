@@ -1,0 +1,51 @@
+{
+  "exp_name": "qlora_r16_nf4dq",
+  "model_id": "Qwen/Qwen2.5-3B",
+  "precision": "int4_nf4_dq",
+  "adapter_path": "/content/drive/MyDrive/llm-peft-quant-lab/results/train/qlora_r16_nf4dq/adapter",
+  "merge_adapter": false,
+  "few_shot": false,
+  "split": "test",
+  "num_samples": 1319,
+  "exact_match_acc": 0.680061,
+  "strict_hash_acc": 0.680061,
+  "format_compliance_rate": 0.992418,
+  "parse_mode_counts": {
+    "hash_tag": 1309,
+    "last_number": 9,
+    "none": 1
+  },
+  "avg_gen_tokens": 127.57,
+  "total_gen_tokens": 168270,
+  "total_eval_sec": 1865.684,
+  "samples_per_sec": 0.707,
+  "tokens_per_sec": 90.192,
+  "weight_memory_gb": 1.9835,
+  "model_load_vram": {
+    "allocated_gb": 2.0347,
+    "reserved_gb": 2.2129,
+    "max_allocated_gb": 2.1464,
+    "max_reserved_gb": 2.2129
+  },
+  "peak_vram_allocated_gb": 3.2049,
+  "peak_vram_reserved_gb": 5.1328,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T10:19:32.434273+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  }
+}

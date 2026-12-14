@@ -1,0 +1,71 @@
+
+===== START 2026-12-06 09:38:44 =====
+CMD: /usr/bin/python3 src/eval_gsm8k.py --model_id /content/merged_models/lora_r16_bf16 --precision bf16 --data_dir /content/drive/MyDrive/llm-peft-quant-lab/data --split test --batch_size 48 --max_new_tokens 384 --output_dir /content/drive/MyDrive/llm-peft-quant-lab/results/eval_gsm8k --exp_name lora_r16_bf16_merged --resume
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<00:48,  8.99it/s]
+Loading weights:   6%|▋         | 28/434 [00:00<00:02, 150.38it/s]
+Loading weights:  14%|█▎        | 59/434 [00:00<00:01, 218.12it/s]
+Loading weights:  20%|██        | 88/434 [00:00<00:01, 239.13it/s]
+Loading weights:  28%|██▊       | 123/434 [00:00<00:01, 267.09it/s]
+Loading weights:  35%|███▍      | 150/434 [00:00<00:01, 261.80it/s]
+Loading weights:  42%|████▏     | 184/434 [00:00<00:00, 276.03it/s]
+Loading weights:  50%|████▉     | 215/434 [00:00<00:00, 285.48it/s]
+Loading weights:  56%|█████▌    | 244/434 [00:00<00:00, 271.28it/s]
+Loading weights:  64%|██████▍   | 279/434 [00:01<00:00, 292.51it/s]
+Loading weights:  71%|███████   | 309/434 [00:01<00:00, 286.83it/s]
+Loading weights:  78%|███████▊  | 340/434 [00:01<00:00, 277.36it/s]
+Loading weights:  86%|████████▋ | 375/434 [00:01<00:00, 297.06it/s]
+Loading weights:  93%|█████████▎| 405/434 [00:01<00:00, 291.71it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 271.08it/s]
+{
+  "exp_name": "lora_r16_bf16_merged",
+  "model_id": "/content/merged_models/lora_r16_bf16",
+  "precision": "bf16",
+  "adapter_path": null,
+  "merge_adapter": false,
+  "few_shot": false,
+  "split": "test",
+  "num_samples": 1319,
+  "exact_match_acc": 0.697498,
+  "strict_hash_acc": 0.697498,
+  "format_compliance_rate": 0.99166,
+  "parse_mode_counts": {
+    "hash_tag": 1308,
+    "last_number": 11
+  },
+  "avg_gen_tokens": 129.93,
+  "total_gen_tokens": 171375,
+  "total_eval_sec": 459.238,
+  "samples_per_sec": 2.872,
+  "tokens_per_sec": 373.173,
+  "weight_memory_gb": 5.748,
+  "model_load_vram": {
+    "allocated_gb": 5.748,
+    "reserved_gb": 5.8203,
+    "max_allocated_gb": 5.748,
+    "max_reserved_gb": 5.8203
+  },
+  "peak_vram_allocated_gb": 6.8315,
+  "peak_vram_reserved_gb": 8.334,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T09:38:48.121780+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  }
+}
+===== END rc=0 elapsed=469.6s =====

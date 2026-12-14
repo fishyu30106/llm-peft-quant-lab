@@ -1,0 +1,38 @@
+
+===== START 2026-12-06 08:48:48 =====
+CMD: /usr/bin/python3 src/eval_ppl.py --model_id /content/merged_models/lora_r16_bf16 --precision int4_fp4 --stride 512 --max_length 1024 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/eval_ppl/lora_r16_int4_fp4_ppl.json
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 08:48:53,222 | WARNING | huggingface_hub.utils._http | Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<01:10,  6.16it/s]
+Loading weights:   4%|▎         | 16/434 [00:00<00:06, 69.37it/s]
+Loading weights:   9%|▉         | 41/434 [00:00<00:02, 134.88it/s]
+Loading weights:  16%|█▌        | 69/434 [00:00<00:01, 185.34it/s]
+Loading weights:  23%|██▎       | 99/434 [00:00<00:01, 214.42it/s]
+Loading weights:  29%|██▊       | 124/434 [00:00<00:01, 220.18it/s]
+Loading weights:  34%|███▍      | 149/434 [00:00<00:01, 223.98it/s]
+Loading weights:  41%|████      | 179/434 [00:00<00:01, 244.49it/s]
+Loading weights:  48%|████▊     | 207/434 [00:01<00:00, 248.86it/s]
+Loading weights:  54%|█████▎    | 233/434 [00:01<00:00, 238.59it/s]
+Loading weights:  61%|██████    | 263/434 [00:01<00:00, 254.77it/s]
+Loading weights:  67%|██████▋   | 291/434 [00:01<00:00, 255.07it/s]
+Loading weights:  73%|███████▎  | 317/434 [00:01<00:00, 242.34it/s]
+Loading weights:  80%|███████▉  | 347/434 [00:01<00:00, 257.12it/s]
+Loading weights:  86%|████████▋ | 375/434 [00:01<00:00, 257.11it/s]
+Loading weights:  92%|█████████▏| 401/434 [00:01<00:00, 242.65it/s]
+Loading weights:  99%|█████████▉| 429/434 [00:01<00:00, 252.31it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 226.89it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+{
+  "output_json": "/content/drive/MyDrive/llm-peft-quant-lab/results/eval_ppl/lora_r16_int4_fp4_ppl.json",
+  "precision": "int4_fp4",
+  "ppl": 9.535058747791993,
+  "nll": 674411.2778,
+  "total_tokens": 299078,
+  "scored_tokens": 299077,
+  "eval_time_s": 121.2977,
+  "weight_memory_gb": 2.183504,
+  "peak_vram_gb": 3.8678
+}
+===== END rc=0 elapsed=136.7s =====

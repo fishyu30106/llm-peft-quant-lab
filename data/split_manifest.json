@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-06T05:46:22.138602+00:00",
+  "dataset": {
+    "id": "openai/gsm8k",
+    "config": "main",
+    "source_sizes": {
+      "train": 7473,
+      "test": 1319
+    }
+  },
+  "seed": 42,
+  "val_size": 500,
+  "counts": {
+    "train": 6973,
+    "val": 500,
+    "test": 1319
+  },
+  "files": {
+    "train": {
+      "name": "train.jsonl",
+      "sha256": "56596492102dd15fa55ffff20b0f3ee0fb796cc54336594f73e4ec98967f017b",
+      "bytes": 3887672,
+      "count": 6973
+    },
+    "val": {
+      "name": "val.jsonl",
+      "sha256": "47fb7508120ee3aea460c46091d0600bac3a9eb3028898e9cfb35e14be694a4f",
+      "bytes": 274265,
+      "count": 500
+    },
+    "test": {
+      "name": "test.jsonl",
+      "sha256": "752adc99f23132275139f1f7be57126b08735a55daf0c56859ee6df70abafbac",
+      "bytes": 748933,
+      "count": 1319
+    }
+  },
+  "question_sha256": {
+    "train": "eefd2aba0604f7d86dad3111dbddb3df74297bb4441fa3891492fe77cfbaeaa9",
+    "val": "31acb9bd748d2b784a2e00ec9ab0640859e4a757fbc2dbe6049c8ae2d308ef84",
+    "test": "d95d74ef031ea6ac88a8828e0857c1b83e69c05dd628c3ddce378a67dcc4a487"
+  },
+  "unique_question_counts": {
+    "train": 6973,
+    "val": 500,
+    "test": 1319
+  },
+  "overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "zero_overlap_asserted": true,
+  "normalization": "NFKC + lowercase + collapse whitespace",
+  "few_shot": {
+    "num_examples": 4,
+    "overlap_count": 0,
+    "overlapping_questions": [],
+    "verified": true
+  },
+  "split_strategy": "random.Random(seed).shuffle(train_indices); first val_size indices -> val, remainder -> train; official test copied unchanged."
+}

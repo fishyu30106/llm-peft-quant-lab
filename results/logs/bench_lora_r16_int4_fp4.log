@@ -1,0 +1,42 @@
+
+===== START 2026-12-06 09:26:12 =====
+CMD: /usr/bin/python3 src/bench_inference.py --model_id /content/merged_models/lora_r16_bf16 --precision int4_fp4 --prefill_lens 128,512,1024 --decode_batches 1,4,8,16 --decode_prompt_len 256 --decode_new_tokens 128 --warmup 2 --iters 5 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/bench/lora_r16_int4_fp4_bench.json --exp_name lora_r16_int4_fp4
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<01:08,  6.36it/s]
+Loading weights:   4%|▎         | 16/434 [00:00<00:05, 71.29it/s]
+Loading weights:   9%|▉         | 41/434 [00:00<00:02, 138.66it/s]
+Loading weights:  16%|█▋        | 71/434 [00:00<00:01, 195.71it/s]
+Loading weights:  23%|██▎       | 99/434 [00:00<00:01, 220.10it/s]
+Loading weights:  29%|██▊       | 124/434 [00:00<00:01, 226.56it/s]
+Loading weights:  34%|███▍      | 149/434 [00:00<00:01, 231.05it/s]
+Loading weights:  42%|████▏     | 183/434 [00:00<00:00, 254.79it/s]
+Loading weights:  48%|████▊     | 209/434 [00:01<00:00, 245.08it/s]
+Loading weights:  56%|█████▌    | 243/434 [00:01<00:00, 263.60it/s]
+Loading weights:  62%|██████▏   | 270/434 [00:01<00:00, 254.29it/s]
+Loading weights:  70%|██████▉   | 303/434 [00:01<00:00, 267.11it/s]
+Loading weights:  76%|███████▌  | 330/434 [00:01<00:00, 255.93it/s]
+Loading weights:  83%|████████▎ | 361/434 [00:01<00:00, 270.61it/s]
+Loading weights:  90%|████████▉ | 389/434 [00:01<00:00, 251.35it/s]
+Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 264.48it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 234.80it/s]
+[bench] Prefill sweep ...
+  prefill len=  128  TTFT mean=97.0119 ms  tok/s=1319.43
+  prefill len=  512  TTFT mean=118.1055 ms  tok/s=4335.11
+  prefill len= 1024  TTFT mean=195.4101 ms  tok/s=5240.26
+[bench] Decode sweep ...
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  decode batch=  1  TPOT=60.4592 ms  tok/s=16.54  BW=32.71 GB/s
+  decode batch=  4  TPOT=62.1197 ms  tok/s=64.39  BW=36.93 GB/s
+  decode batch=  8  TPOT=62.5241 ms  tok/s=127.95  BW=43.44 GB/s
+  decode batch= 16  TPOT=65.3455 ms  tok/s=244.85  BW=54.47 GB/s
+[bench] Results written to /content/drive/MyDrive/llm-peft-quant-lab/results/bench/lora_r16_int4_fp4_bench.json
+{
+  "weight_bytes": 2010079232,
+  "weight_memory_gb": 1.872,
+  "total_vram_after_load_gb": 2.0467,
+  "reserved_vram_after_load_gb": 2.1035
+}
+===== END rc=0 elapsed=238.8s =====

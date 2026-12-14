@@ -1,0 +1,241 @@
+{
+  "exp_name": "lora_r16_int4_fp4",
+  "model_id": "/content/merged_models/lora_r16_bf16",
+  "precision": "int4_fp4",
+  "adapter_path": null,
+  "merge_adapter": false,
+  "env_info": {
+    "timestamp_utc": "2026-12-06T09:26:15.899793+00:00",
+    "gpu_name": "NVIDIA L4",
+    "vram_mib": 22563.1,
+    "compute_capability": "8.9",
+    "driver_version": "580.82.07",
+    "bf16_supported": true,
+    "device_count": 1,
+    "cuda_available": true,
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0",
+    "peft": "0.22.0",
+    "trl": "1.19.0",
+    "bitsandbytes": "0.50.2",
+    "accelerate": "1.16.0",
+    "datasets": "4.8.5"
+  },
+  "config": {
+    "prefill_lens": [
+      128,
+      512,
+      1024
+    ],
+    "decode_batches": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "decode_prompt_len": 256,
+    "decode_new_tokens": 128,
+    "warmup": 2,
+    "iters": 5
+  },
+  "memory": {
+    "weight_bytes": 2010079232,
+    "weight_memory_gb": 1.872,
+    "total_vram_after_load_gb": 2.0467,
+    "reserved_vram_after_load_gb": 2.1035
+  },
+  "theoretical_peak_bw_gbs": 300.0,
+  "prefill": [
+    {
+      "prompt_len": 128,
+      "batch_size": 1,
+      "oom": false,
+      "ttft_ms": {
+        "mean": 97.0119,
+        "std": 7.1467,
+        "p50": 94.0728,
+        "p95": 107.8391,
+        "min": 92.6761,
+        "max": 111.2535
+      },
+      "prefill_throughput_tok_s": 1319.43,
+      "times_ms": [
+        111.25350189208984,
+        92.87577819824219,
+        94.1813735961914,
+        94.07283020019531,
+        92.67609405517578
+      ]
+    },
+    {
+      "prompt_len": 512,
+      "batch_size": 1,
+      "oom": false,
+      "ttft_ms": {
+        "mean": 118.1055,
+        "std": 2.8616,
+        "p50": 115.927,
+        "p95": 122.025,
+        "min": 115.6209,
+        "max": 122.3383
+      },
+      "prefill_throughput_tok_s": 4335.11,
+      "times_ms": [
+        115.86969757080078,
+        115.92704010009766,
+        115.62086486816406,
+        120.7715835571289,
+        122.33830261230469
+      ]
+    },
+    {
+      "prompt_len": 1024,
+      "batch_size": 1,
+      "oom": false,
+      "ttft_ms": {
+        "mean": 195.4101,
+        "std": 5.8092,
+        "p50": 192.0051,
+        "p95": 202.8204,
+        "min": 189.3007,
+        "max": 203.0817
+      },
+      "prefill_throughput_tok_s": 5240.26,
+      "times_ms": [
+        190.887939453125,
+        189.3007354736328,
+        203.08172607421875,
+        201.7751007080078,
+        192.005126953125
+      ]
+    }
+  ],
+  "decode": [
+    {
+      "batch_size": 1,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 60.4592,
+      "decode_latency_ms": {
+        "mean": 7738.7769,
+        "std": 19.4953,
+        "p50": 7734.3999,
+        "p95": 7763.3586,
+        "min": 7710.7334,
+        "max": 7765.374
+      },
+      "decode_throughput_tok_s": 16.54,
+      "per_request_tok_s": 16.54,
+      "kv_cache_bytes_approx": 113246208,
+      "weight_bytes": 2010079232,
+      "bytes_moved_per_step": 2123325440,
+      "estimated_effective_bandwidth_gbs": 32.71,
+      "pct_of_l4_peak_bw": 10.9,
+      "peak_vram_allocated_gb": 5.8254,
+      "peak_vram_reserved_gb": 6.1152,
+      "times_ms": [
+        7765.3740234375,
+        7728.080078125,
+        7710.7333984375,
+        7755.296875,
+        7734.39990234375
+      ]
+    },
+    {
+      "batch_size": 4,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 62.1197,
+      "decode_latency_ms": {
+        "mean": 7951.323,
+        "std": 44.7944,
+        "p50": 7945.1421,
+        "p95": 8010.3388,
+        "min": 7892.6396,
+        "max": 8016.7354
+      },
+      "decode_throughput_tok_s": 64.39,
+      "per_request_tok_s": 16.1,
+      "kv_cache_bytes_approx": 452984832,
+      "weight_bytes": 2010079232,
+      "bytes_moved_per_step": 2463064064,
+      "estimated_effective_bandwidth_gbs": 36.93,
+      "pct_of_l4_peak_bw": 12.31,
+      "peak_vram_allocated_gb": 5.8254,
+      "peak_vram_reserved_gb": 6.1152,
+      "times_ms": [
+        7917.345703125,
+        7984.75244140625,
+        8016.7353515625,
+        7892.6396484375,
+        7945.14208984375
+      ]
+    },
+    {
+      "batch_size": 8,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 62.5241,
+      "decode_latency_ms": {
+        "mean": 8003.0805,
+        "std": 42.6675,
+        "p50": 8015.4019,
+        "p95": 8042.8582,
+        "min": 7923.021,
+        "max": 8046.3423
+      },
+      "decode_throughput_tok_s": 127.95,
+      "per_request_tok_s": 15.99,
+      "kv_cache_bytes_approx": 905969664,
+      "weight_bytes": 2010079232,
+      "bytes_moved_per_step": 2916048896,
+      "estimated_effective_bandwidth_gbs": 43.44,
+      "pct_of_l4_peak_bw": 14.48,
+      "peak_vram_allocated_gb": 5.8254,
+      "peak_vram_reserved_gb": 6.6953,
+      "times_ms": [
+        8028.921875,
+        8001.71533203125,
+        8015.40185546875,
+        8046.34228515625,
+        7923.02099609375
+      ]
+    },
+    {
+      "batch_size": 16,
+      "prompt_len": 256,
+      "new_tokens": 128,
+      "oom": false,
+      "tpot_ms": 65.3455,
+      "decode_latency_ms": {
+        "mean": 8364.2273,
+        "std": 55.5268,
+        "p50": 8386.4072,
+        "p95": 8422.7266,
+        "min": 8287.4473,
+        "max": 8425.3242
+      },
+      "decode_throughput_tok_s": 244.85,
+      "per_request_tok_s": 15.3,
+      "kv_cache_bytes_approx": 1811939328,
+      "weight_bytes": 2010079232,
+      "bytes_moved_per_step": 3822018560,
+      "estimated_effective_bandwidth_gbs": 54.47,
+      "pct_of_l4_peak_bw": 18.16,
+      "peak_vram_allocated_gb": 5.8254,
+      "peak_vram_reserved_gb": 7.8555,
+      "times_ms": [
+        8309.6220703125,
+        8412.3359375,
+        8287.447265625,
+        8386.4072265625,
+        8425.32421875
+      ]
+    }
+  ]
+}

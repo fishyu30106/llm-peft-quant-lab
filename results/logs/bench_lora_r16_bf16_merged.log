@@ -1,0 +1,39 @@
+
+===== START 2026-12-06 08:51:05 =====
+CMD: /usr/bin/python3 src/bench_inference.py --model_id /content/merged_models/lora_r16_bf16 --precision bf16 --prefill_lens 128,512,1024 --decode_batches 1,4,8,16 --decode_prompt_len 256 --decode_new_tokens 128 --warmup 2 --iters 5 --output_json /content/drive/MyDrive/llm-peft-quant-lab/results/bench/lora_r16_bf16_merged_bench.json --exp_name lora_r16_bf16_merged
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/434 [00:00<00:48,  8.97it/s]
+Loading weights:   6%|▋         | 28/434 [00:00<00:02, 151.23it/s]
+Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 228.54it/s]
+Loading weights:  21%|██        | 89/434 [00:00<00:01, 236.21it/s]
+Loading weights:  29%|██▊       | 124/434 [00:00<00:01, 266.88it/s]
+Loading weights:  36%|███▋      | 158/434 [00:00<00:01, 271.72it/s]
+Loading weights:  45%|████▍     | 195/434 [00:00<00:00, 274.52it/s]
+Loading weights:  53%|█████▎    | 232/434 [00:00<00:00, 283.70it/s]
+Loading weights:  62%|██████▏   | 268/434 [00:01<00:00, 286.86it/s]
+Loading weights:  70%|███████   | 304/434 [00:01<00:00, 289.21it/s]
+Loading weights:  78%|███████▊  | 340/434 [00:01<00:00, 300.05it/s]
+Loading weights:  85%|████████▌ | 371/434 [00:01<00:00, 302.21it/s]
+Loading weights:  93%|█████████▎| 402/434 [00:01<00:00, 290.94it/s]
+Loading weights: 100%|██████████| 434/434 [00:01<00:00, 275.52it/s]
+[bench] Prefill sweep ...
+  prefill len=  128  TTFT mean=62.0728 ms  tok/s=2062.09
+  prefill len=  512  TTFT mean=79.8726 ms  tok/s=6410.21
+  prefill len= 1024  TTFT mean=157.2164 ms  tok/s=6513.32
+[bench] Decode sweep ...
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  decode batch=  1  TPOT=41.6025 ms  tok/s=24.04  BW=140.7 GB/s
+  decode batch=  4  TPOT=43.4377 ms  tok/s=92.09  BW=142.04 GB/s
+  decode batch=  8  TPOT=44.8443 ms  tok/s=178.4  BW=146.99 GB/s
+  decode batch= 16  TPOT=47.4887 ms  tok/s=336.92  BW=156.57 GB/s
+[bench] Results written to /content/drive/MyDrive/llm-peft-quant-lab/results/bench/lora_r16_bf16_merged_bench.json
+{
+  "weight_bytes": 6171877376,
+  "weight_memory_gb": 5.748,
+  "total_vram_after_load_gb": 5.748,
+  "reserved_vram_after_load_gb": 5.8203
+}
+===== END rc=0 elapsed=171.4s =====
